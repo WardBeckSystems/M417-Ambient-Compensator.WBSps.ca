@@ -181,7 +181,7 @@ Insert id: `M417`, in the list `MODULES` of [`wbs-inserts`](https://github.com/W
 | Export | File | What it is |
 |---|---|---|
 | `const M417` | [web/M417.ts](web/M417.ts) | – |
-| `const m417Faces` | [web/M417.ts](web/M417.ts) | The M417s of a bucket (ids M417, M417.2 …). |
+| `const modelM417Faces` | [web/M417.ts](web/M417.ts) | The M417s of a bucket (ids M417, M417.2 …). |
 
 The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `mode`, `ratio`, `max_gain_db`, `response_s`, `ref_db`, `leak_db`, `set`, `insert`.
 

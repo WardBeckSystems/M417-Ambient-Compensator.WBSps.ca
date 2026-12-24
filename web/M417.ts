@@ -78,5 +78,5 @@ export const M417: InsertFace = {
 };
 
 /** The M417s of a rack (ids M417, M417.2 …). Why: the rack that holds them (MONITORING → LOUDSPEAKERS, before the M402Gs) takes them as a list. */
-export const m417Faces = (count: number): InsertFace[] =>
+export const modelM417Faces = (count: number): InsertFace[] =>
   Array.from({ length: count }, (_, index) => ({ ...M417, id: index ? `M417.${index + 1}` : 'M417' }));
