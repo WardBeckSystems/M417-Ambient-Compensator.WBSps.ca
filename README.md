@@ -166,12 +166,12 @@ Crate [`wbs-ambient-compensator`](https://github.com/WardBeckSystems/M417-Ambien
 | Public item | What it does |
 |---|---|
 | `struct M417` | The M417 Ambient Compensator: one instance for each programme flow, with its settings and what it hears of the crowd. |
-| `fn new() -> M417` (`M417`) | Makes a compensator, IN lit, in CONT, with the defaults: RATIO 0.5, MAX GAIN 10 dB, RESPONSE 10 s, REF −50 dBFS, no LEAK. |
-| `fn process(&mut self, sample_rate: u32, _chans: &mut [&mut [f32]])` (`M417`) | Processes one block without a KEY: there is no crowd to follow, so the audio goes straight through. |
-| `fn process_keyed(&mut self, sample_rate: u32, chans: &mut [&mut [f32]], key: &[&[f32]])` (`M417`) | Processes one block: the programme `chans` (planar, in place) follows the crowd in the sensing microphone `key`. |
+| `fn new() -> M417` (`M417`) | Makes a compensator, IN lit, in CONT, with the defaults: `RATIO` 0.5, `MAX GAIN` 10 decibels, `RESPONSE` 10 seconds, `REF` −50 dBFS, no LEAK. |
+| `fn process(&mut self, sample_rate: u32, _channels: &mut [&mut [f32]])` (`M417`) | Processes one block without a KEY: there is no crowd to follow, so the audio goes straight through. |
+| `fn process_keyed(&mut self, sample_rate: u32, channels: &mut [&mut [f32]], key: &[&[f32]])` (`M417`) | Processes one block: the programme `channels` (planar, in place) follows the crowd in the sensing microphone `key`. |
 | `fn keyed(&self) -> bool` (`M417`) | Says that the module takes a KEY input (always true): a host then asks for the sensing microphone. |
-| `fn settings(&self) -> Value` (`M417`) | Gives the settings to save, as JSON: `insert`, `mode` (0 CONT, 1 GATED), `ratio`, `max_gain_db`, `response_s`, `ref_db`, `leak_db`. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M417`) | Changes the settings that `c` names. |
+| `fn settings(&self) -> Value` (`M417`) | Gives the settings to save, as JSON (JavaScript Object Notation): `insert`, `mode` (0 CONT, 1 GATED), `ratio`, `max_gain_db`, `response_s`, `ref_db`, `leak_db`. |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M417`) | Changes the settings that `changes` names. |
 | `fn meters(&self) -> Value` (`M417`) | Gives the lamps and the screen, as JSON: `noise_db` (the crowd), `gain_db`, `sampling`, `keyed` and `g1` … `g15`. |
 
 Insert id: `M417`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `keyed`, `gain_db`, `noise_db`, `sampling`, `g1`, `g3`, `g6`, `g10`, `g15`.
@@ -201,21 +201,21 @@ wbs-ambient-compensator = { git = "https://github.com/WardBeckSystems/M417-Ambie
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 
 ```rust
-//! A crowd 10 dB over REF: with RATIO 1 the M417 raises the programme 10 dB.
+//! A crowd 10 decibels over the reference (`REF`): with `RATIO` 1 the M417 raises the programme 10 decibels.
 use serde_json::json;
 use wbs_ambient_compensator::M417;
 
 fn main() {
-    let mut amb = M417::new();
-    amb.set(json!({"ratio": 1.0, "ref_db": -50.0, "response_s": 1.0, "max_gain_db": 20.0}).as_object().unwrap()).unwrap();
+    let mut compensator = M417::new();
+    compensator.set(json!({"ratio": 1.0, "ref_db": -50.0, "response_s": 1.0, "max_gain_db": 20.0}).as_object().unwrap()).unwrap();
     let crowd = [0.01f32; 480]; // the sensing microphone, −40 dBFS
     let mut last = 0.0;
     for _ in 0..500 {
-        let mut programme = [0.1f32; 480]; // 10 ms at 48 kHz, one slice for each channel
-        amb.process_keyed(48000, &mut [&mut programme], &[&crowd]);
+        let mut programme = [0.1f32; 480]; // 10 milliseconds at 48 kilohertz, one slice for each channel
+        compensator.process_keyed(48000, &mut [&mut programme], &[&crowd]);
         last = programme[479];
     }
-    println!("the programme is {:.1} dB up: {}", 20.0 * (last / 0.1).log10(), amb.meters());
+    println!("the programme is {:.1} dB up: {}", 20.0 * (last / 0.1).log10(), compensator.meters());
     assert!((20.0 * (last / 0.1).log10() - 10.0).abs() < 0.5);
 }
 ```
@@ -250,6 +250,17 @@ The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
 node tools/module-test.mjs Ambient-Compensator.WBSps.ca
 ```
 <!-- /made:test -->
+
+## MIDI 2.0
+
+The draft profile is in [`midi/README.md`](midi/README.md) and `midi/profile.json` (plugin `racks`). The file lists the parameters of all the inserts of this plugin,
+not only of this repository.
+Both files are generated: do not edit them by hand.
+
+## Install
+
+There is no separate install step for the face: the build of the XTM includes it. The DSP (digital signal processing)
+is part of the Audio Tap. To get a new M417, build and install the Audio Tap and the XTM.
 
 ## How it works
 
