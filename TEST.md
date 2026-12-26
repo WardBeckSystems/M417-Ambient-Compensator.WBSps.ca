@@ -2,6 +2,10 @@
 
 ## Automated
 
+From a clone of this repository alone: `node test/run.mjs` (it fetches the shell that
+[module-interface.json](module-interface.json) names and writes `test/results/`; the guide is "Test a module" in the XTM's
+[docs/SDK.md](https://github.com/WardBeckSystems/XTM.WBSps.ca/blob/main/docs/SDK.md#test-a-module)).
+
 DSP: `cargo test` in [`rust/`](rust/) runs
 
 - pink noise in the KEY raised 10 dB (−50 to −40 dBFS, REF −50, RESPONSE 5 s): within RESPONSE the programme is raised
