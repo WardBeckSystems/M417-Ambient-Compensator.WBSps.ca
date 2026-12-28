@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -124,6 +125,263 @@
         {
           "path": "racks/m417/set",
           "kind": "action"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M417/input",
+          "label": "INPUT",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M417/chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m417/on"
+          ]
+        },
+        {
+          "name": "M417/pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "parameters": [
+            "racks/m417/pre_gain_db"
+          ]
+        },
+        {
+          "name": "M417/drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m417/pre_drive"
+          ]
+        },
+        {
+          "name": "M417/key",
+          "label": "KEY MICROPHONE",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M417/programme_detector",
+          "label": "PROGRAMME DETECTOR",
+          "role": "detector",
+          "parameters": []
+        },
+        {
+          "name": "M417/pause",
+          "label": "PAUSE GATE",
+          "role": "control",
+          "parameters": [
+            "racks/m417/mode"
+          ]
+        },
+        {
+          "name": "M417/leak",
+          "label": "LEAK REMOVAL",
+          "role": "mixer",
+          "parameters": [
+            "racks/m417/leak_db"
+          ]
+        },
+        {
+          "name": "M417/noise",
+          "label": "NOISE AVERAGE",
+          "role": "detector",
+          "parameters": [
+            "racks/m417/response_s"
+          ]
+        },
+        {
+          "name": "M417/reference",
+          "label": "SET REFERENCE",
+          "role": "store",
+          "parameters": [
+            "racks/m417/ref_db",
+            "racks/m417/set"
+          ]
+        },
+        {
+          "name": "M417/computer",
+          "label": "GAIN COMPUTER",
+          "role": "control",
+          "parameters": [
+            "racks/m417/ratio",
+            "racks/m417/max_gain_db"
+          ]
+        },
+        {
+          "name": "M417/slew",
+          "label": "SLEW LIMIT",
+          "role": "control",
+          "parameters": []
+        },
+        {
+          "name": "M417/in_switch",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m417/insert"
+          ]
+        },
+        {
+          "name": "M417/gain",
+          "label": "PROGRAMME GAIN",
+          "role": "gain",
+          "parameters": []
+        },
+        {
+          "name": "M417/output_detector",
+          "label": "OUTPUT DETECTOR",
+          "role": "detector",
+          "parameters": []
+        },
+        {
+          "name": "M417/lamps",
+          "label": "GAIN LAMPS",
+          "role": "meter",
+          "parameters": []
+        },
+        {
+          "name": "M417/drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m417/out_drive"
+          ]
+        },
+        {
+          "name": "M417/trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m417/out_db"
+          ]
+        },
+        {
+          "name": "M417/output",
+          "label": "OUTPUT",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M417/input",
+          "destination": "M417/chain_on",
+          "control": false
+        },
+        {
+          "source": "M417/chain_on",
+          "destination": "M417/pre_gain",
+          "control": false
+        },
+        {
+          "source": "M417/pre_gain",
+          "destination": "M417/drive_in",
+          "control": false
+        },
+        {
+          "source": "M417/drive_in",
+          "destination": "M417/in_switch",
+          "control": false
+        },
+        {
+          "source": "M417/in_switch",
+          "destination": "M417/gain",
+          "control": false
+        },
+        {
+          "source": "M417/key",
+          "destination": "M417/leak",
+          "control": false
+        },
+        {
+          "source": "M417/leak",
+          "destination": "M417/noise",
+          "control": false
+        },
+        {
+          "source": "M417/in_switch",
+          "destination": "M417/programme_detector",
+          "control": false
+        },
+        {
+          "source": "M417/programme_detector",
+          "destination": "M417/pause",
+          "control": true
+        },
+        {
+          "source": "M417/pause",
+          "destination": "M417/noise",
+          "control": true
+        },
+        {
+          "source": "M417/noise",
+          "destination": "M417/reference",
+          "control": true
+        },
+        {
+          "source": "M417/noise",
+          "destination": "M417/computer",
+          "control": true
+        },
+        {
+          "source": "M417/reference",
+          "destination": "M417/computer",
+          "control": true
+        },
+        {
+          "source": "M417/computer",
+          "destination": "M417/slew",
+          "control": true
+        },
+        {
+          "source": "M417/slew",
+          "destination": "M417/gain",
+          "control": true
+        },
+        {
+          "source": "M417/gain",
+          "destination": "M417/output_detector",
+          "control": true
+        },
+        {
+          "source": "M417/output_detector",
+          "destination": "M417/leak",
+          "control": true
+        },
+        {
+          "source": "M417/slew",
+          "destination": "M417/lamps",
+          "control": true
+        },
+        {
+          "source": "M417/noise",
+          "destination": "M417/lamps",
+          "control": true
+        },
+        {
+          "source": "M417/gain",
+          "destination": "M417/drive_out",
+          "control": false
+        },
+        {
+          "source": "M417/drive_out",
+          "destination": "M417/trim_out",
+          "control": false
+        },
+        {
+          "source": "M417/trim_out",
+          "destination": "M417/output",
+          "control": false
+        },
+        {
+          "source": "M417/chain_on",
+          "destination": "M417/output",
+          "control": false
         }
       ]
     }

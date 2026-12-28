@@ -1,0 +1,269 @@
+{
+  "format": 1,
+  "devices": [
+    {
+      "device": "M417",
+      "title": "Ambient Compensator",
+      "plugin": "racks",
+      "source": [
+        "rust/src/lib.rs"
+      ],
+      "blocks": [
+        {
+          "id": "input",
+          "label": "INPUT",
+          "role": "input",
+          "does": "Planar audio of the flow, processed in place"
+        },
+        {
+          "id": "chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "does": "Insert off in the chain: the whole insert is bypassed, pre and post stage included",
+          "parameters": [
+            "racks/m417/on"
+          ]
+        },
+        {
+          "id": "pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "does": "Host pre stage (Ward-Beck-Plugin-Core): -20 to +40 dB",
+          "parameters": [
+            "racks/m417/pre_gain_db"
+          ]
+        },
+        {
+          "id": "drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "does": "Soft clip tanh(k x) / tanh(k), k = drive % / 10; none at 0 %",
+          "parameters": [
+            "racks/m417/pre_drive"
+          ]
+        },
+        {
+          "id": "key",
+          "label": "KEY MICROPHONE",
+          "role": "input",
+          "does": "Sensing microphone in the zone; its channels' powers are averaged. No KEY: straight through"
+        },
+        {
+          "id": "programme_detector",
+          "label": "PROGRAMME DETECTOR",
+          "role": "detector",
+          "does": "Mean power of the programme input, one pole 20 ms"
+        },
+        {
+          "id": "pause",
+          "label": "PAUSE GATE",
+          "role": "control",
+          "does": "GATED: sample the KEY only after the programme is under -50 dBFS for 0.25 s; CONT: always",
+          "parameters": [
+            "racks/m417/mode"
+          ]
+        },
+        {
+          "id": "leak",
+          "label": "LEAK REMOVAL",
+          "role": "mixer",
+          "does": "CONT only: subtracts LEAK (-60 = none to 0 dB) times the programme output power from each KEY power sample",
+          "parameters": [
+            "racks/m417/leak_db"
+          ]
+        },
+        {
+          "id": "noise",
+          "label": "NOISE AVERAGE",
+          "role": "detector",
+          "does": "One pole on the crowd power, time constant RESPONSE / 8 (RESPONSE 1 to 60 s)",
+          "parameters": [
+            "racks/m417/response_s"
+          ]
+        },
+        {
+          "id": "reference",
+          "label": "SET REFERENCE",
+          "role": "store",
+          "does": "REF -80 to -20 dBFS, noise at which gain is unity; SET takes the noise now",
+          "parameters": [
+            "racks/m417/ref_db",
+            "racks/m417/set"
+          ]
+        },
+        {
+          "id": "computer",
+          "label": "GAIN COMPUTER",
+          "role": "control",
+          "does": "RATIO (0 to 2 dB per dB) x (noise - REF), held between 0 and MAX GAIN (0 to 20 dB)",
+          "parameters": [
+            "racks/m417/ratio",
+            "racks/m417/max_gain_db"
+          ]
+        },
+        {
+          "id": "slew",
+          "label": "SLEW LIMIT",
+          "role": "control",
+          "does": "Updated every 32 samples of a block; moves at most 40 dB per RESPONSE"
+        },
+        {
+          "id": "in_switch",
+          "label": "IN",
+          "role": "switch",
+          "does": "IN out: the audio passes unchanged and detection stops",
+          "parameters": [
+            "racks/m417/insert"
+          ]
+        },
+        {
+          "id": "gain",
+          "label": "PROGRAMME GAIN",
+          "role": "gain",
+          "does": "Same gain on every programme channel; no added delay"
+        },
+        {
+          "id": "output_detector",
+          "label": "OUTPUT DETECTOR",
+          "role": "detector",
+          "does": "Mean power of what leaves, one pole 20 ms, fed to LEAK REMOVAL"
+        },
+        {
+          "id": "lamps",
+          "label": "GAIN LAMPS",
+          "role": "meter",
+          "does": "Gain lamps at 1, 3, 6, 10 and 15 dB; noise level in dBFS"
+        },
+        {
+          "id": "drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "does": "The same soft clip after the module",
+          "parameters": [
+            "racks/m417/out_drive"
+          ]
+        },
+        {
+          "id": "trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "does": "Host post stage: -20 to +20 dB",
+          "parameters": [
+            "racks/m417/out_db"
+          ]
+        },
+        {
+          "id": "output",
+          "label": "OUTPUT",
+          "role": "output",
+          "does": "The flow after the insert"
+        }
+      ],
+      "connections": [
+        [
+          "input",
+          "chain_on"
+        ],
+        [
+          "chain_on",
+          "pre_gain"
+        ],
+        [
+          "pre_gain",
+          "drive_in"
+        ],
+        [
+          "drive_in",
+          "in_switch"
+        ],
+        [
+          "in_switch",
+          "gain"
+        ],
+        [
+          "key",
+          "leak"
+        ],
+        [
+          "leak",
+          "noise"
+        ],
+        [
+          "in_switch",
+          "programme_detector"
+        ],
+        [
+          "programme_detector",
+          "pause",
+          "control"
+        ],
+        [
+          "pause",
+          "noise",
+          "control"
+        ],
+        [
+          "noise",
+          "reference",
+          "control"
+        ],
+        [
+          "noise",
+          "computer",
+          "control"
+        ],
+        [
+          "reference",
+          "computer",
+          "control"
+        ],
+        [
+          "computer",
+          "slew",
+          "control"
+        ],
+        [
+          "slew",
+          "gain",
+          "control"
+        ],
+        [
+          "gain",
+          "output_detector",
+          "control"
+        ],
+        [
+          "output_detector",
+          "leak",
+          "control"
+        ],
+        [
+          "slew",
+          "lamps",
+          "control"
+        ],
+        [
+          "noise",
+          "lamps",
+          "control"
+        ],
+        [
+          "gain",
+          "drive_out"
+        ],
+        [
+          "drive_out",
+          "trim_out"
+        ],
+        [
+          "trim_out",
+          "output"
+        ],
+        [
+          "chain_on",
+          "output"
+        ]
+      ]
+    }
+  ]
+}

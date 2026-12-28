@@ -1,5 +1,60 @@
 # M417-Ambient-Compensator.WBSps.ca
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M417 Ambient Compensator
+
+```mermaid
+flowchart LR
+    M417__input(["INPUT"])
+    M417__chain_on{{"CHAIN ON"}}
+    M417__pre_gain[/"PRE GAIN"\]
+    M417__drive_in["DRIVE IN"]
+    M417__key(["KEY MICROPHONE"])
+    M417__programme_detector>"PROGRAMME DETECTOR"]
+    M417__pause[["PAUSE GATE"]]
+    M417__leak(("LEAK REMOVAL"))
+    M417__noise>"NOISE AVERAGE"]
+    M417__reference[("SET REFERENCE")]
+    M417__computer[["GAIN COMPUTER"]]
+    M417__slew[["SLEW LIMIT"]]
+    M417__in_switch{{"IN"}}
+    M417__gain[/"PROGRAMME GAIN"\]
+    M417__output_detector>"OUTPUT DETECTOR"]
+    M417__lamps>"GAIN LAMPS"]
+    M417__drive_out["DRIVE OUT"]
+    M417__trim_out[/"OUTPUT TRIM"\]
+    M417__output(["OUTPUT"])
+    M417__input --> M417__chain_on
+    M417__chain_on --> M417__pre_gain
+    M417__pre_gain --> M417__drive_in
+    M417__drive_in --> M417__in_switch
+    M417__in_switch --> M417__gain
+    M417__key --> M417__leak
+    M417__leak --> M417__noise
+    M417__in_switch --> M417__programme_detector
+    M417__programme_detector -.-> M417__pause
+    M417__pause -.-> M417__noise
+    M417__noise -.-> M417__reference
+    M417__noise -.-> M417__computer
+    M417__reference -.-> M417__computer
+    M417__computer -.-> M417__slew
+    M417__slew -.-> M417__gain
+    M417__gain -.-> M417__output_detector
+    M417__output_detector -.-> M417__leak
+    M417__slew -.-> M417__lamps
+    M417__noise -.-> M417__lamps
+    M417__gain --> M417__drive_out
+    M417__drive_out --> M417__trim_out
+    M417__trim_out --> M417__output
+    M417__chain_on --> M417__output
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
