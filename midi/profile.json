@@ -30,16 +30,45 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mN-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mN-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mN-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m417/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m417/leak_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 0.0,
@@ -48,6 +77,7 @@
         },
         {
           "path": "racks/m417/max_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 20.0,
@@ -56,6 +86,7 @@
         },
         {
           "path": "racks/m417/mode",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 1.0,
@@ -64,10 +95,12 @@
         },
         {
           "path": "racks/m417/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m417/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -76,6 +109,7 @@
         },
         {
           "path": "racks/m417/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -84,6 +118,7 @@
         },
         {
           "path": "racks/m417/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -92,6 +127,7 @@
         },
         {
           "path": "racks/m417/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -100,6 +136,7 @@
         },
         {
           "path": "racks/m417/ratio",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 2.0,
@@ -108,6 +145,7 @@
         },
         {
           "path": "racks/m417/ref_db",
+          "group": "parameter",
           "kind": "number",
           "min": -80.0,
           "max": -20.0,
@@ -116,6 +154,7 @@
         },
         {
           "path": "racks/m417/response_s",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 60.0,
@@ -124,6 +163,7 @@
         },
         {
           "path": "racks/m417/set",
+          "group": "parameter",
           "kind": "action"
         }
       ],
