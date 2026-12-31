@@ -65,6 +65,70 @@ flowchart LR
 stadium, where the crowd rises and falls: a sensing microphone in the zone sets the zone's level. The louder the crowd
 over REF, the louder the programme: RATIO dB of programme for each dB of crowd, up to MAX GAIN, never below unity.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M417 Ambient Compensator
+
+#### What it is for
+
+The M417 makes the programme louder when the crowd gets louder, and brings it back after that. Use it for announcements in a station, an arena or a hall.
+
+#### How it works
+
+The Audio Tap runs the M417 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compensated at the end; the source flow does not change. A microphone in the room gives the noise of the crowd at KEY. The module compares it with REF and adds gain for the difference. It never turns the programme below its own level.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compensated, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **KEY** | In the drawer under the bottom screw. Selects the crowd microphone. Without a KEY flow, the programme goes straight through. |
+| 3 | **Crowd screen** | Shows the level of the crowd, in dBFS. |
+| 4 | **GAIN dB** | Five green lamps show how much the module adds: 1, 3, 6, 10 and 15 dB. |
+| 5 | **CONT** | With this key in, the module follows the crowd all the time. It starts here. |
+| 6 | **SAMPLE** | The amber lamp lights while the module measures the crowd. |
+| 7 | **GATED** | With this key in, the module measures the crowd only in the pauses of the programme. Use it when the microphone also hears the loudspeakers. |
+| 8 | **RATIO** | Sets how much gain each dB of crowd gives, from 0 to 2 dB. It starts at 0.5 dB. |
+| 9 | **MAX GAIN** | Sets the most that the module adds, from 0 to 20 dB. It starts at 10 dB. |
+| 10 | **RESPONSE s** | Sets how slowly the gain follows, from 1 to 60 s. It starts at 10 s. |
+| 11 | **REF dBFS** | Sets the crowd level at which the gain is 0 dB, from −80 to −20 dBFS. It starts at −50 dBFS. |
+| 12 | **LEAK dB** | Tells the module how much of the programme the microphone hears, from off to 0 dB. It starts at off. It works only with CONT. |
+| 13 | **SET** | The black key makes the crowd level of now the REF. |
+| 14 | **IN lamp** | The red lamp lights while the module is in. |
+| 15 | **AMB** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to keep announcements above the crowd
+
+1. Push the bottom screw.
+2. Pick the announcements at RECEIVER.
+3. Pick the crowd microphone at KEY, then push the screw again.
+4. Push AMB until the IN lamp lights.
+5. Wait until the crowd has its normal level, then push SET.
+6. Turn MAX GAIN to the most that the loudspeakers permit.
+
+**Result:** The GAIN dB lamps light as the crowd grows, and the announcements get louder.
+
+#### How to stop the module from following its own loudspeakers
+
+1. Push GATED in.
+2. Play the programme with its normal pauses.
+3. Look that SAMPLE lights only in the pauses.
+
+**Result:** The gain follows the crowd, not the programme.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The gain never changes. | No crowd microphone is picked at KEY. | Open the drawer and pick the microphone at KEY. |
+| The programme gets louder and louder in an empty room. | The microphone hears the loudspeakers, and the module takes that for a crowd. | Push GATED, or turn LEAK dB up. |
+| With GATED, the gain stays the same for a long time. | The programme has no pauses. | Push CONT, and turn LEAK dB up. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

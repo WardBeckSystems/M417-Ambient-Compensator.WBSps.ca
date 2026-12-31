@@ -1,0 +1,158 @@
+{
+  "modules": [
+    {
+      "model": "M417",
+      "name": "Ambient Compensator",
+      "purpose": "The M417 makes the programme louder when the crowd gets louder, and brings it back after that. Use it for announcements in a station, an arena or a hall.",
+      "works": "The Audio Tap runs the M417 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Compensated at the end; the source flow does not change. A microphone in the room gives the noise of the crowd at KEY. The module compares it with REF and adds gain for the difference. It never turns the programme below its own level.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Compensated, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "KEY",
+          "does": "Selects the crowd microphone. Without a KEY flow, the programme goes straight through.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Crowd screen",
+          "does": "Shows the level of the crowd, in dBFS.",
+          "match": [
+            "[data-ir-screen=\"noise\"]"
+          ]
+        },
+        {
+          "name": "GAIN dB",
+          "does": "Five green lamps show how much the module adds: 1, 3, 6, 10 and 15 dB.",
+          "match": [
+            "[data-ir-lamp=\"g1\"], [data-ir-lamp=\"g3\"], [data-ir-lamp=\"g6\"], [data-ir-lamp=\"g10\"], [data-ir-lamp=\"g15\"]"
+          ]
+        },
+        {
+          "name": "CONT",
+          "does": "With this key in, the module follows the crowd all the time. It starts here.",
+          "match": [
+            "CONT"
+          ]
+        },
+        {
+          "name": "SAMPLE",
+          "does": "The amber lamp lights while the module measures the crowd.",
+          "match": [
+            "[data-ir-lamp=\"sampling\"]"
+          ]
+        },
+        {
+          "name": "GATED",
+          "does": "With this key in, the module measures the crowd only in the pauses of the programme. Use it when the microphone also hears the loudspeakers.",
+          "match": [
+            "GATED"
+          ]
+        },
+        {
+          "name": "RATIO",
+          "does": "Sets how much gain each dB of crowd gives, from 0 to 2 dB. It starts at 0.5 dB.",
+          "match": [
+            "ratio"
+          ]
+        },
+        {
+          "name": "MAX GAIN",
+          "does": "Sets the most that the module adds, from 0 to 20 dB. It starts at 10 dB.",
+          "match": [
+            "max_gain_db"
+          ]
+        },
+        {
+          "name": "RESPONSE s",
+          "does": "Sets how slowly the gain follows, from 1 to 60 s. It starts at 10 s.",
+          "match": [
+            "response_s"
+          ]
+        },
+        {
+          "name": "REF dBFS",
+          "does": "Sets the crowd level at which the gain is 0 dB, from −80 to −20 dBFS. It starts at −50 dBFS.",
+          "match": [
+            "ref_db"
+          ]
+        },
+        {
+          "name": "LEAK dB",
+          "does": "Tells the module how much of the programme the microphone hears, from off to 0 dB. It starts at off. It works only with CONT.",
+          "match": [
+            "leak_db"
+          ]
+        },
+        {
+          "name": "SET",
+          "does": "The black key makes the crowd level of now the REF.",
+          "match": [
+            "set"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "AMB",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "keep announcements above the crowd",
+          "steps": [
+            "Push the bottom screw.",
+            "Pick the announcements at RECEIVER.",
+            "Pick the crowd microphone at KEY, then push the screw again.",
+            "Push AMB until the IN lamp lights.",
+            "Wait until the crowd has its normal level, then push SET.",
+            "Turn MAX GAIN to the most that the loudspeakers permit."
+          ],
+          "result": "The GAIN dB lamps light as the crowd grows, and the announcements get louder."
+        },
+        {
+          "title": "stop the module from following its own loudspeakers",
+          "steps": [
+            "Push GATED in.",
+            "Play the programme with its normal pauses.",
+            "Look that SAMPLE lights only in the pauses."
+          ],
+          "result": "The gain follows the crowd, not the programme."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The gain never changes.",
+          "cause": "No crowd microphone is picked at KEY.",
+          "remedy": "Open the drawer and pick the microphone at KEY."
+        },
+        {
+          "sign": "The programme gets louder and louder in an empty room.",
+          "cause": "The microphone hears the loudspeakers, and the module takes that for a crowd.",
+          "remedy": "Push GATED, or turn LEAK dB up."
+        },
+        {
+          "sign": "With GATED, the gain stays the same for a long time.",
+          "cause": "The programme has no pauses.",
+          "remedy": "Push CONT, and turn LEAK dB up."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}
